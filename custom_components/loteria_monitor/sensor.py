@@ -11,6 +11,7 @@ from homeassistant.config_entries import ConfigEntry
 from homeassistant.core import HomeAssistant, callback
 from homeassistant.helpers.device_registry import DeviceInfo
 from homeassistant.helpers.entity_platform import AddEntitiesCallback
+from homeassistant.helpers.restore_state import RestoreEntity
 from homeassistant.helpers.update_coordinator import CoordinatorEntity
 
 from .const import (
@@ -64,7 +65,7 @@ async def async_setup_entry(
         _LOGGER.warning("No lottery numbers configured for game=%s.", game)
 
 
-class LotterySensor(CoordinatorEntity[DrawCoordinator], SensorEntity):
+class LotterySensor(CoordinatorEntity[DrawCoordinator], SensorEntity, RestoreEntity):
     """One participation in a shared draw."""
 
     _attr_native_unit_of_measurement = "€"
@@ -88,7 +89,7 @@ class LotterySensor(CoordinatorEntity[DrawCoordinator], SensorEntity):
 
         self._attr_native_value: int | float | None = None
         self._source_url = f"https://www.rtve.es/loterias/loteria-{game}/buscador/"
-        self._last_prize_total = None
+        self._had_prize = False
         self._last_year = None
         self._state_label = "pendiente"
         self._prize_per_decimo = None
@@ -140,10 +141,8 @@ class LotterySensor(CoordinatorEntity[DrawCoordinator], SensorEntity):
         Fire an event when the prize crosses from <=0/None to >0.
         This lets users build notifications without hardcoding entity_ids.
         """
-        prev = self._last_prize_total
-        self._last_prize_total = prize_total
-
-        crossed = (prev is None or prev <= 0) and prize_total > 0
+        crossed = not self._had_prize and prize_total > 0
+        self._had_prize = prize_total > 0
         if not crossed:
             return
 
@@ -163,6 +162,10 @@ class LotterySensor(CoordinatorEntity[DrawCoordinator], SensorEntity):
 
     async def async_added_to_hass(self) -> None:
         await super().async_added_to_hass()
+        previous = await self.async_get_last_state()
+        if previous and previous.attributes.get("draw_year") == self.coordinator.data[0]:
+            self._last_year = self.coordinator.data[0]
+            self._had_prize = bool(previous.attributes.get("prize_per_decimo"))
         self._apply_result()
 
     @callback
@@ -175,7 +178,7 @@ class LotterySensor(CoordinatorEntity[DrawCoordinator], SensorEntity):
         year, status, draw = self.coordinator.data
         if year != self._last_year:
             self._last_year = year
-            self._last_prize_total = None
+            self._had_prize = False
         if draw is None:
             self._attr_native_value = self._prize_per_decimo = self._prize_per_euro = None
             self._state_label = status

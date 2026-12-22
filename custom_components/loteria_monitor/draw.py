@@ -10,6 +10,31 @@ from .const import GAME_NAVIDAD, GAME_NINO, TICKET_PRICE_EUR
 FILES = {GAME_NAVIDAD: ("primeros", "pedrea"), GAME_NINO: ("extracciones",)}
 BASE_URL = "https://navidad.europapress.es/rtve/loteria-"
 
+# Positions in the Christmas draw's list of thirteen major prizes.
+CATEGORIES = {
+    "primero": ("El Gordo", 0, 1),
+    "segundo": ("Segundo premio", 1, 2),
+    "tercero": ("Tercer premio", 2, 3),
+    "cuartos": ("Cuartos premios", 3, 5),
+    "quintos": ("Quintos premios", 5, 13),
+}
+
+
+def category_progress(category, draw, tickets):
+    """Only direct matches count. A missing ball is distinct from 00000."""
+    _, start, stop = CATEGORIES[category]
+    if draw is not None and draw.game != GAME_NAVIDAD:
+        raise ValueError("Categoría exclusiva de Navidad")
+    balls = draw.main[start:stop] if draw else ()
+    winners = [f"{n:05d}" for n in balls if n is not None]
+    return {
+        "drawn": len(winners),
+        "total": stop - start,
+        "winning_numbers": winners,
+        "direct_match": bool(tickets.intersection(winners)),
+        "monitored_count": len(tickets),
+    }
+
 
 def parse_file(name: str, text: str, year: int) -> tuple[int | None, ...]:
     """Require the expected draw date, shape and number ranges."""
