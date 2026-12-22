@@ -2,6 +2,8 @@
 
 # Lotería Monitor
 
+> **Integración no oficial.** Proyecto independiente, sin afiliación con SELAE (Loterías y Apuestas del Estado), RTVE ni Europa Press. Los importes son orientativos. Solo la lista oficial de premios acredita el resultado.
+
 Un sensor de Home Assistant por cada número de Navidad o El Niño. Muestra en euros el premio bruto proporcional a lo que has jugado. Si compartes un décimo de 20 € y juegas 5 €, verás la cuarta parte del premio.
 
 ## Instalación
@@ -21,6 +23,8 @@ También puedes copiar la carpeta `custom_components/loteria_monitor` en `/confi
 | `completo` | Se han recibido todas las extracciones previstas. |
 
 El atributo `draw_year` identifica el año. Si falla la descarga o los datos corresponden a otra fecha, el sensor queda no disponible. El 1 de enero cambia el año que se consulta.
+
+Puedes añadir los números antes del día del sorteo. Hasta esa fecha el sensor aparece como **Desconocido** con `draw_status: pendiente`. No hace consultas ni genera avisos durante la espera. El día del sorteo, si la fuente todavía publica datos del año anterior, el sensor puede aparecer como **No disponible**. Home Assistant reintenta la carga automáticamente. No hace falta borrar la integración.
 
 El evento `loteria_monitor_prize` se emite al detectar un premio positivo inicial o al pasar de cero a un premio. Incluye `entity_id`, `game`, `number`, `amount_played`, `prize_total`, `prize_per_decimo`, `prize_per_euro` y `source_url`. Al reiniciar o recargar se puede repetir. Para avisar de aumentos posteriores, usa un disparador de cambio de estado del sensor.
 

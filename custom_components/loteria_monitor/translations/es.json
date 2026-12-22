@@ -3,7 +3,7 @@
     "step": {
       "user": {
         "title": "Selecciona tipo de lotería",
-        "description": "¿Qué tipo de lotería quieres monitorizar?",
+        "description": "**Integración no oficial** e independiente de Loterías y Apuestas del Estado, RTVE y Europa Press. Comprueba los premios en la lista oficial.\n\nPuedes añadir los números con antelación. Hasta el día del sorteo el importe aparecerá como desconocido y el atributo `draw_status` indicará `pendiente`.",
         "data": {
           "game": "Tipo de lotería"
         }
@@ -37,7 +37,7 @@
     "step": {
       "init": {
         "title": "Modificar participaciones",
-        "description": "{game} · {count} números. Para cambiar el importe, vuelve a añadir el número.",
+        "description": "{game} · {count} números. Para cambiar el importe, vuelve a añadir el número.\n\nIntegración no oficial. Los premios son orientativos. Hasta el día del sorteo el importe aparecerá como desconocido.",
         "data": {
           "remove_numbers": "Números que quieres eliminar",
           "add_more": "Añadir o modificar números"
