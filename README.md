@@ -43,6 +43,40 @@ Para avisar cuando se agote una categoría, crea una automatización de estado d
 
 Que se agote una categoría sin acierto directo es compatible con cobrar otros premios, incluidas aproximaciones, terminaciones y pedreas.
 
+### Consultar los números ganadores
+
+En Home Assistant, abre **Herramientas para desarrolladores → Estados**, busca el sensor binario de la categoría y consulta `winning_numbers`. Es una lista de texto que conserva los ceros iniciales. Está vacía antes de la primera extracción y se actualiza aunque queden cuartos o quintos pendientes.
+
+Para mostrar los ganadores en una tarjeta Markdown, sustituye el identificador de ejemplo por el de tu sensor.
+
+```jinja
+{% set sensor = 'binary_sensor.loteria_de_navidad_navidad_quintos_premios_completos' %}
+{% if has_value(sensor) %}
+  {{ (state_attr(sensor, 'winning_numbers') or []) | join(', ') or 'Pendiente' }}
+{% else %}
+  Sin datos
+{% endif %}
+```
+
+### Cómo se reparte la Lotería de Navidad de 2026
+
+Importes brutos por décimo de 20 €, según el [programa oficial de SELAE, página 12](https://www.loteriasyapuestas.es/f/loterias/documentos/Loter%C3%ADa%20Nacional/programas%20de%20premios/PROGRAMAS_PREMIOS_CUARTO_TRIMESTRE_2026_SABADOS.pdf#page=12). El programa publica importes por billete de diez décimos.
+
+| Premio | Qué debe coincidir | Por décimo |
+|---|---|---:|
+| Primero, segundo o tercero | Las cinco cifras del número correspondiente | 400.000 €, 125.000 € o 50.000 € |
+| Cuartos | Uno de los dos números | 20.000 € |
+| Quintos | Uno de los ocho números | 6.000 € |
+| Aproximación | Número inmediatamente anterior o posterior al primero, segundo o tercero | 2.000 €, 1.250 € o 960 € |
+| Pedrea | Uno de los 1.794 números extraídos para la pedrea | 100 € |
+| Centena | Las tres primeras cifras del primero, segundo, tercero o cualquiera de los dos cuartos | 100 € |
+| Terminación | Las dos últimas cifras del primero, segundo o tercero | 100 € |
+| Reintegro | La última cifra del primero | 20 € |
+
+Las coincidencias parciales excluyen al propio número del premio que las origina. Los conceptos compatibles se suman. Por ejemplo, si el Gordo fuera el 12345, el 67845 cobraría 120 € por terminación y reintegro, y el 12344 cobraría 2.100 € por aproximación y centena, antes de otros posibles premios.
+
+En una participación se multiplica el premio por décimo por el importe realmente jugado y se divide entre 20. Si juegas 5 € y el décimo cobra 120 €, te corresponden 30 € brutos. El sorteo de El Niño tiene reglas distintas.
+
 ## Datos y privacidad
 
 Cada entrada consulta cada cinco minutos las listas de Europa Press que usan los buscadores de RTVE de [Navidad](https://www.rtve.es/loterias/loteria-navidad/buscador/) y [El Niño](https://www.rtve.es/loterias/loteria-nino/buscador/). Los cálculos se realizan localmente. Los números y las cantidades jugadas se guardan en Home Assistant y no se envían al proveedor.
