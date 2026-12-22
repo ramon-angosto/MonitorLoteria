@@ -1,0 +1,68 @@
+{
+  "config": {
+    "step": {
+      "user": {
+        "title": "Selecciona tipo de lotería",
+        "description": "¿Qué tipo de lotería quieres monitorizar?",
+        "data": {
+          "game": "Tipo de lotería"
+        }
+      },
+      "add_number": {
+        "title": "Añade número de lotería",
+        "description": "Números añadidos: {números_añadidos}\n\nIntroduce un número de 5 dígitos y la cantidad que jugaste.",
+        "data": {
+          "numero": "Número (5 dígitos)",
+          "amount": "Cantidad jugada (€)"
+        }
+      },
+      "add_another": {
+        "title": "¿Añadir otro número?",
+        "description": "Ya has añadido {count} número(s) a {game}.\n\n¿Quieres añadir otro?",
+        "data": {
+          "add_another": "Añadir otro número"
+        }
+      }
+    },
+    "error": {
+      "numero_vacio": "El número no puede estar vacío",
+      "numero_invalido": "El número debe contener solo dígitos",
+      "numero_length": "El número debe tener exactamente 5 dígitos"
+    },
+    "abort": {
+      "no_numbers": "Debes añadir al menos un número"
+    }
+  },
+  "options": {
+    "step": {
+      "init": {
+        "title": "Modificar participaciones",
+        "description": "{game} · {count} números. Para cambiar el importe, vuelve a añadir el número.",
+        "data": {
+          "remove_numbers": "Números que quieres eliminar",
+          "add_more": "Añadir o modificar números"
+        }
+      },
+      "add_number": {
+        "title": "Añade número de lotería",
+        "description": "Números añadidos: {números_añadidos}\n\nIntroduce un número de 5 dígitos y la cantidad que jugaste.",
+        "data": {
+          "numero": "Número (5 dígitos)",
+          "amount": "Cantidad jugada (€)"
+        }
+      },
+      "add_another": {
+        "title": "¿Añadir otro número?",
+        "description": "Ya has añadido {count} número(s) a {game}.\n\n¿Quieres añadir otro?",
+        "data": {
+          "add_another": "Añadir otro número"
+        }
+      }
+    },
+    "error": {
+      "numero_vacio": "El número no puede estar vacío",
+      "numero_invalido": "El número debe contener solo dígitos",
+      "numero_length": "El número debe tener exactamente 5 dígitos"
+    }
+  }
+}

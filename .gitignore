@@ -1,0 +1,5 @@
+__pycache__/
+*.py[cod]
+*.html
+/*.js
+task_local.py

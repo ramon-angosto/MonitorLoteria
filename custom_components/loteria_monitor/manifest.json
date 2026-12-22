@@ -1,0 +1,14 @@
+{
+  "domain": "loteria_monitor",
+  "name": "Lotería Monitor",
+  "codeowners": [
+    "@ramon-angosto"
+  ],
+  "config_flow": true,
+  "documentation": "https://github.com/ramon-angosto/MonitorLoteria",
+  "integration_type": "service",
+  "iot_class": "cloud_polling",
+  "issue_tracker": "https://github.com/ramon-angosto/MonitorLoteria/issues",
+  "requirements": [],
+  "version": "1.1.0"
+}
