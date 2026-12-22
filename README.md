@@ -58,24 +58,45 @@ Para mostrar los ganadores en una tarjeta Markdown, sustituye el identificador d
 {% endif %}
 ```
 
-### Cómo se reparte la Lotería de Navidad de 2026
+## Cuánto se cobra en la Lotería de Navidad
 
-Importes brutos por décimo de 20 €, según el [programa oficial de SELAE, página 12](https://www.loteriasyapuestas.es/f/loterias/documentos/Loter%C3%ADa%20Nacional/programas%20de%20premios/PROGRAMAS_PREMIOS_CUARTO_TRIMESTRE_2026_SABADOS.pdf#page=12). El programa publica importes por billete de diez décimos.
+La tabla muestra lo que cobra una persona física por un **décimo de 20 €** en España. El sensor de Home Assistant muestra el bruto. El neto es la cantidad que se recibe al cobrar, una vez descontada la retención. Para calcular la ganancia hay que restar también el importe jugado.
 
-| Premio | Qué debe coincidir | Por décimo |
-|---|---|---:|
-| Primero, segundo o tercero | Las cinco cifras del número correspondiente | 400.000 €, 125.000 € o 50.000 € |
-| Cuartos | Uno de los dos números | 20.000 € |
-| Quintos | Uno de los ocho números | 6.000 € |
-| Aproximación | Número inmediatamente anterior o posterior al primero, segundo o tercero | 2.000 €, 1.250 € o 960 € |
-| Pedrea | Uno de los 1.794 números extraídos para la pedrea | 100 € |
-| Centena | Las tres primeras cifras del primero, segundo, tercero o cualquiera de los dos cuartos | 100 € |
-| Terminación | Las dos últimas cifras del primero, segundo o tercero | 100 € |
-| Reintegro | La última cifra del primero | 20 € |
+| Premio | Cómo se gana | Bruto | Retención | Neto a cobrar |
+|---|---|---:|---:|---:|
+| Primero (El Gordo) | Las cinco cifras del primer premio | 400.000 € | 72.000 € | **328.000 €** |
+| Segundo | Las cinco cifras del segundo premio | 125.000 € | 17.000 € | **108.000 €** |
+| Tercero | Las cinco cifras del tercer premio | 50.000 € | 2.000 € | **48.000 €** |
+| Cuarto | Uno de los dos números | 20.000 € | 0 € | **20.000 €** |
+| Quinto | Uno de los ocho números | 6.000 € | 0 € | **6.000 €** |
+| Aproximación al primero | El número anterior o posterior al primero | 2.000 € | 0 € | **2.000 €** |
+| Aproximación al segundo | El número anterior o posterior al segundo | 1.250 € | 0 € | **1.250 €** |
+| Aproximación al tercero | El número anterior o posterior al tercero | 960 € | 0 € | **960 €** |
+| Pedrea | Uno de los 1.794 números extraídos para la pedrea | 100 € | 0 € | **100 €** |
+| Centena | Las tres primeras cifras del primero, segundo, tercero o uno de los dos cuartos | 100 € | 0 € | **100 €** |
+| Terminación | Las dos últimas cifras del primero, segundo o tercero | 100 € | 0 € | **100 €** |
+| Reintegro | La última cifra del primero | 20 € | 0 € | **20 €** |
 
-Las coincidencias parciales excluyen al propio número del premio que las origina. Los conceptos compatibles se suman. Por ejemplo, si el Gordo fuera el 12345, el 67845 cobraría 120 € por terminación y reintegro, y el 12344 cobraría 2.100 € por aproximación y centena, antes de otros posibles premios.
+Los importes corresponden a cada concepto por separado. El [programa de premios de SELAE para Navidad de 2026](https://www.loteriasyapuestas.es/f/loterias/documentos/Loter%C3%ADa%20Nacional/programas%20de%20premios/PROGRAMAS_PREMIOS_CUARTO_TRIMESTRE_2026_SABADOS.pdf#page=12) expresa las cuantías por billete. Cada billete se divide en diez décimos. El sorteo de El Niño tiene reglas distintas.
 
-En una participación se multiplica el premio por décimo por el importe realmente jugado y se divide entre 20. Si juegas 5 € y el décimo cobra 120 €, te corresponden 30 € brutos. El sorteo de El Niño tiene reglas distintas.
+### Cuándo se suman los premios
+
+Una coincidencia parcial excluye al número ganador que la origina. Las coincidencias compatibles se acumulan. Si el Gordo fuera el **12345**, estos serían algunos ejemplos ficticios, suponiendo que no hubiera otros premios.
+
+| Décimo | Conceptos | Bruto | Neto a cobrar |
+|---|---|---:|---:|
+| 67895 | Reintegro por acabar en 5 | 20 € | 20 € |
+| 12380 | Centena por empezar por 123 | 100 € | 100 € |
+| 67845 | Terminación en 45 y reintegro | 120 € | 120 € |
+| 12344 | Aproximación al primero y centena | 2.100 € | 2.100 € |
+
+La pedrea depende de que salga el número completo en una extracción de pedrea. Puede sumarse a una terminación o a un reintegro. Acertar solo la última cifra del segundo o del tercero no da derecho a reintegro.
+
+### Impuestos y participaciones compartidas
+
+Según la [Agencia Tributaria](https://sede.agenciatributaria.gob.es/Sede/todas-noticias/2026/diciembre/11/premios-sorteo-loteria-navidad.html), los primeros **40.000 € de cada décimo** están exentos. Al cobrar se retiene el **20 % del exceso**. Primero se suman los premios compatibles de ese décimo y se calcula la retención. Cada décimo se calcula por separado.
+
+Si el décimo es compartido, tanto el premio como la exención se reparten en proporción a lo jugado. Por ejemplo, quien juega 5 € de un décimo de 20 € tiene el 25 %. Si gana el Gordo, le corresponden **100.000 € brutos**, con 10.000 € exentos y 18.000 € de retención. Recibe **82.000 € netos**. Si ese mismo porcentaje corresponde a un premio de 120 €, recibe 30 € íntegros. Para calcular la participación se excluyen los donativos o recargos que no se juegan.
 
 ## Datos y privacidad
 
